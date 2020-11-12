@@ -4,7 +4,7 @@ For most experiments, we performed barcode RNA FISH using a modified HCR v3.0 pr
 
 After image acquisition, I run the function **autoAdjustScanND2.m** to generate contrasted and stitched micrographs that can be manually reviewed rapidly (example output data are available on Dropbox at this [link](***)). 
 
-Of note, **autoAdjustScanND2.m** and many other scripts in this repository use bfmatlab software to read .ND2 files into Matlab. This software can be downloaded from the [Open Microscopy Consortium](https://www.openmicroscopy.org/) [here](https://docs.openmicroscopy.org/bio-formats/6.3.1/users/matlab/) and is also copied in this repository under [bfmatlab](bfmatlab/). Add this directory to your MATLAB path before running the image analysis scripts described below. Note that you may see a Java error that says: 
+Of note, **autoAdjustScanND2.m** and many other scripts in this repository use bfmatlab software to read .ND2 files into Matlab. This software can be downloaded from the [Open Microscopy Consortium](https://www.openmicroscopy.org/) [here](https://docs.openmicroscopy.org/bio-formats/6.3.1/users/matlab/) and is also copied in this repository under bfmatlab/. Add this directory to your MATLAB path before running the image analysis scripts described below. Note that you may see a Java error that says: 
 "log4j:WARN No appenders could be found for logger (loci.formats.ClassList).
 log4j:WARN Please initialize the log4j system properly."  
 when first running a bfmatlab function in a new MATLAB session. In my experience, the script should still run properly.  
