@@ -2,6 +2,7 @@ This repository contains a collection of scripts used for image analysis in "[Va
 
 For most experiments, we performed barcode RNA FISH using a modified HCR v3.0 protocol (see manuscript for details) then acquired tiled (~10% overlap between FOVs), scan images, in multiple fluorescence channels (DAPI, GFP and the barcode RNA FISH channel), and in a single Z-plane on a Nikon Ti-E running Elements acquisition control software. The acquired data is stored in a single .ND2 file (due to Github file size limits, example output data are available on Dropbox at this [link](https://www.dropbox.com/s/0pats8d5jpgl1i1/20191230_125341_581__ChannelCY5%2CYFP%2CDAPI_Seq0000.nd2?dl=0)).
 
+### autoAdjustScanND2.m
 After image acquisition, I run the function **autoAdjustScanND2.m** to generate contrasted and stitched micrographs that can be manually reviewed rapidly (example output data are available on Dropbox at this [link](***)). 
 
 Of note, **autoAdjustScanND2.m** and many other scripts in this repository use bfmatlab software to read .ND2 files into Matlab. This software can be downloaded from the [Open Microscopy Consortium](https://www.openmicroscopy.org/) [here](https://docs.openmicroscopy.org/bio-formats/6.3.1/users/matlab/) and is also copied in this repository under bfmatlab/. Add this directory to your MATLAB path before running the image analysis scripts described below. Note that you may see a Java error that says: 
@@ -12,10 +13,26 @@ when first running a bfmatlab function in a new MATLAB session. In my experience
 The parameters of **autoAdjustScanND2.m** are the following:
 
 #### Required parameters
-* scanSize: 
-* wavelength:  
+* scanSize -  Dimension of the scan. Number images in X (across) * number of images in Y (up and down). 
+* wavelength -  Numeric value indicating which fluorescence channel to process.
 
 #### Optional parameters
-* inDir: 
-* outDir:
+* inDir -  Path to the directory containing the scan ND2 file. Default is working directory. 
+* inFile - Option to specify the scan file name. Default is to process all .nd2 files in inDir.
+* outDir - Name of directory to save the contrasted and stitched micrographs.
+* binSize - The size (# of tiles in X and Y) for each output micrograph. Must be a factor of the scanSize. Default is 3x3 or smallest factor of the scanSize. 
+* scaleFactor - Parameter for adjusting image contrast. Larger values increase the max intensity (micrographs look darker). See scalePlane.m for further details.
+
+An example command is:
+
+`autoAdjustScanND2([40 40], 2, 'inDir', 'exampleData', 'outDir', 'contrasted', 'binSize', [2 2])`
+
+This command saves 400 jpegs into contrasted/ with each jpeg containing a contrasted, 2 x 2 stitched micrograph of barcode RNA FISH images like the one shown below. Of note, the stitching simply arranges adjacent images side-by-side and does not correct for overlap between fields of view. For more accurate stitching, see stitchScanND2.m.
+
+***Ben, insert example image***
+
+After running autoAdjustScanND2.m, I manually review the micrographs and record which tiles that contain candidate barcode RNA FISH positive cells. Once I have the list of these tiles, I return to the same positions on the scope to re-image at high-magnification (60x) and decide whether the fluorescence signal is real or artifact (e.g. auto-fluorescent schmutz). 
+
+### imageAnalysisGUI
+ 
   
