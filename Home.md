@@ -39,7 +39,7 @@ To validate our barcode RNA FISH probesets and protocol, we combined GFP- WM989 
 ### barcodeFISHAccuracy.m.
 First, open the script imageAnalysisGUI/barcodeFISHAccuracy.m and edit the first two lines with the path to the scan file directory and the name of the scan file. Next, run the first block to stitch the scan, segment and locate all nuclei, then save to 'S.mat'. 
 
-Run the second block to launch the GUI to . Use the parameter ***FOV*** to specify the size (in pixels) of the field of view within the GUI. Use the parameters barcodeFISHChannel and dapiChannel to specify which wavelengths in the scan correspond to the barcode RNA FISH channel and the DAPI channel, respectively. The GUI should look something like this: 
+Run the second block to launch the GUI to . Use the parameter **FOV** to specify the size (in pixels) of the field of view within the GUI. Use the parameters barcodeFISHChannel and dapiChannel to specify which wavelengths in the scan correspond to the barcode RNA FISH channel and the DAPI channel, respectively. The GUI should look something like this: 
 
-***Ben insert screenshot of GUI***
+**Ben insert screenshot of GUI**
 
