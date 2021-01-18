@@ -10,7 +10,7 @@ Of note, **autoAdjustScanND2.m** and many other scripts in this repository use b
 log4j:WARN Please initialize the log4j system properly."  
 when first running a bfmatlab function in a new MATLAB session. In my experience, the script should still run properly.  
 
-The parameters of **autoAdjustScanND2.m** are the following:
+The parameters for **autoAdjustScanND2.m** are the following:
 
 #### Required parameters
 * scanSize -  Dimension of the scan. Number images in X (across) * number of images in Y (up and down). 
@@ -34,5 +34,12 @@ This command saves 400 jpegs into contrasted/ with each jpeg containing a contra
 After running autoAdjustScanND2.m, I manually review the micrographs and record which tiles that contain candidate barcode RNA FISH positive cells. Once I have the list of these tiles, I return to the same positions on the microscope to re-image at high-magnification (60x) and decide whether the fluorescence signal is real or artifact (e.g. auto-fluorescent schmutz). 
 
 ### imageAnalysisGUI
- 
-  
+To validate our barcode RNA FISH probesets and protocol, we combined GFP- WM989 A6-G3 cells (~99% of cells) with a GFP+ WM989 A6-G3 subclone carrying a single, known Rewind barcode (~1% of cells), then performed barcode RNA FISH using 4 probes targeting the known barcode along with 120 “off-target” probes (see Supp. Fig. 1 in the [manuscript](https://www.biorxiv.org/content/10.1101/2020.03.18.996660v2) for further details.) We then imaged the entire well with a tiled scan at 20X magnification and identified all barcode FISH+ cells (Alexa647+) followed by all GFP+ cells (true positives) using the scripts contained in imageAnalysisGUI/.
+
+### barcodeFISHAccuracy.m.
+First, open the script imageAnalysisGUI/barcodeFISHAccuracy.m and edit the first two lines with the path to the scan file directory and the name of the scan file. Next, run the first block to stitch the scan, segment and locate all nuclei, then save to 'S.mat'. 
+
+Run the second block to launch the GUI to . Use the parameter ***FOV*** to specify the size (in pixels) of the field of view within the GUI. Use the parameters barcodeFISHChannel and dapiChannel to specify which wavelengths in the scan correspond to the barcode RNA FISH channel and the DAPI channel, respectively. The GUI should look something like this: 
+
+***Ben insert screenshot of GUI***
+
