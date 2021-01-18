@@ -29,7 +29,7 @@ An example command is:
 
 This command saves 400 jpegs into contrasted/ with each jpeg containing a contrasted, 2 x 2 stitched micrograph of barcode RNA FISH images like the one shown below. Of note, the stitching simply arranges adjacent tiles side-by-side and does not correct for overlap between fields of view. For more accurate stitching, see stitchScanND2.m.
 
-***[[exampleImages/contrastedImage_w1_point291.jpg]]***
+***[[/exampleImages/contrastedImage_w1_point291.jpg]]***
 
 After running autoAdjustScanND2.m, I manually review the micrographs and record which tiles that contain candidate barcode RNA FISH positive cells. Once I have the list of these tiles, I return to the same positions on the microscope to re-image at high-magnification (60x) and decide whether the fluorescence signal is real or artifact (e.g. auto-fluorescent schmutz). 
 
