@@ -42,17 +42,21 @@ First, open the script imageAnalysisGUI/barcodeFISHAccuracy.m and edit the first
 ### GUI to select barcode RNA FISH positive cells
 Run the second block to launch the GUI for annotating barcode RNA FISH positive cells. Use the parameter **FOV** to specify the size (in pixels) of the field of view within the GUI. Use the parameters barcodeFISHChannel and dapiChannel to specify which wavelengths in the scan correspond to the barcode RNA FISH channel and the DAPI channel, respectively. The GUI should look something like this: 
 
-**Ben insert screenshot of GUI**
+![](https://github.com/arjunrajlaboratory/timemachineimageanalysis/blob/master/exampleImages/barcodePosGUI_1.png)
 
-Initially, each nucleus should be labeled with a yellow dot. To annotate a barcode RNA FISH positive cell, click the **add** button then click on the cell (near it's yellow dot). An X mark should appear. You can click on multiple barcode RNA FISH positive cells as shown below. 
+Initially, each nucleus should be labeled with a yellow dot. To annotate a barcode RNA FISH positive cell, click the **Add** button then click on the cell (near it's yellow dot). An X mark should appear. You can click on multiple barcode RNA FISH positive cells as shown below. 
 
+![](https://github.com/arjunrajlaboratory/timemachineimageanalysis/blob/master/exampleImages/barcodePosGUI_2.png)
 
 Click the enter key and the yellows dots for the cells you selected should turn red as shown below. Note that whichever dot is nearest to your selection (and within 10 pixels) will turn red.
 
-If the wrong cell is selected, you can reset all cells in the field of view by clicking on the **clear** button. All the dots in the field of view should turn yellow. The dots in other fields of view should be unaffected. 
+![](https://github.com/arjunrajlaboratory/timemachineimageanalysis/blob/master/exampleImages/barcodePosGUI_3.png)
 
-You can move between fields of view by clicking on the **next** and **previous** buttons. You can also jump to a specific field of view by typing its corresponding number into the box in the top right corner of the GUI.
+If the wrong cell is selected, you can reset all cells in the field of view by clicking on the **Clear** button. All the dots in the field of view should turn yellow. The dots in other fields of view should be unaffected. 
 
-At any point you can save your annotations to S.mat by clicking on the **done** button. 
-### GUI to select barcode RNA FISH positive cells
+You can move between fields of view by clicking on the **Next** and **Previous** buttons. You can also jump to a specific field of view by typing its corresponding number into the box in the top right corner of the GUI.
+
+At any point you can save your annotations to S.mat by clicking on the **Done** button. 
+
+### GUI to GFP positive cells
     
