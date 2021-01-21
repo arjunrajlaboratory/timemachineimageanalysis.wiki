@@ -39,12 +39,12 @@ To validate our barcode RNA FISH probesets and protocol, we combined GFP- WM989 
 ### barcodeFISHAccuracy.m.
 First, open the script imageAnalysisGUI/barcodeFISHAccuracy.m and edit the first two lines with name of the scan file and the path to the file directory. Next, run the first block to stitch the scan, segment and locate all nuclei, then save to 'S.mat'. 
 
-### GUI to select barcode RNA FISH positive cells
+### GUI to annotate barcode RNA FISH positive cells
 Run the second block to launch the GUI for annotating barcode RNA FISH positive cells. Use the parameter **FOV** to specify the size (in pixels) of the field of view within the GUI. Use the parameters barcodeFISHChannel and dapiChannel to specify which wavelengths in the scan correspond to the barcode RNA FISH channel and the DAPI channel, respectively. The GUI should look something like this: 
 
 ![](https://github.com/arjunrajlaboratory/timemachineimageanalysis/blob/master/exampleImages/barcodePosGUI_1.png)
 
-Initially, each nucleus should be labeled with a yellow dot. To annotate a barcode RNA FISH positive cell, click the **Add** button then click on the cell (near it's yellow dot). An X mark should appear. You can click on multiple barcode RNA FISH positive cells as shown below. 
+Initially, each nucleus should be labeled with a yellow dot. To annotate a barcode RNA FISH positive cell, click the **Add** button then click on the cell (near its yellow dot). An X mark should appear. You can click on multiple barcode RNA FISH positive cells as shown below. 
 
 ![](https://github.com/arjunrajlaboratory/timemachineimageanalysis/blob/master/exampleImages/barcodePosGUI_2.png)
 
@@ -56,7 +56,18 @@ If the wrong cell is selected, you can reset all cells in the field of view by c
 
 You can move between fields of view by clicking on the **Next** and **Previous** buttons. You can also jump to a specific field of view by typing its corresponding number into the box in the top right corner of the GUI.
 
-At any point you can save your annotations to S.mat by clicking on the **Done** button. 
+At any point you can close the GUI and save your annotations to S.mat by clicking on the **Done** button. 
 
-### GUI to GFP positive cells
-    
+### GUI to annotate GFP positive cells
+Run the third block to launch the GUI for annotating GFP positive cells. Use the parameter **FOV** to specify the size (in pixels) of the field of view within the GUI. Use the parameters GFPChannel and dapiChannel to specify which wavelengths in the scan correspond to the GFP channel and the DAPI channel, respectively. The GUI should look something like this:
+
+As in the previous GUI, each nucleus should initially be labeled with a yellow dot. To annotate a GFP positive cell, click the **Add** button, then click on the cell (near its yellow dot). You can click on multiple GFP positive cells. 
+
+Click the enter key and the yellows dots for the cells you selected should turn green. Note that whichever dot is nearest to your selection (and within 10 pixels) will turn green.
+
+Use the same buttons as the **GUI to annotate barcode RNA FISH positive cells** to reset the cell annotations, move between fields of view, and close the GUI. 
+
+An additional feature of the GUI to annotate GFP positive cells, is the option to reveal which cells were annotated as barcode RNA FISH positive (assuming these cells have been annotated with the previous GUI). By clicking on the **Reveal** button, barcode RNA FISH positive cells will be labeled with a red circle as shown below. Note that we DO NOT recommend using this feature if your aim is to assess the accuracy of identifying barcode RNA FISH positive cells. 
+
+
+     
