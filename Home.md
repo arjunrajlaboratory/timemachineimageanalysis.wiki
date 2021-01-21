@@ -61,6 +61,8 @@ At any point you can close the GUI and save your annotations to S.mat by clickin
 ### GUI to annotate GFP positive cells
 Run the third block to launch the GUI for annotating GFP positive cells. Use the parameter **FOV** to specify the size (in pixels) of the field of view within the GUI. Use the parameters GFPChannel and dapiChannel to specify which wavelengths in the scan correspond to the GFP channel and the DAPI channel, respectively. The GUI should look something like this:
 
+![](https://github.com/arjunrajlaboratory/timemachineimageanalysis/blob/master/exampleImages/GFPPosGUI_1.png)
+
 As in the previous GUI, each nucleus should initially be labeled with a yellow dot. To annotate a GFP positive cell, click the **Add** button, then click on the cell (near its yellow dot). You can click on multiple GFP positive cells. 
 
 Click the enter key and the yellows dots for the cells you selected should turn green. Note that whichever dot is nearest to your selection (and within 10 pixels) will turn green.
@@ -69,5 +71,11 @@ Use the same buttons as the **GUI to annotate barcode RNA FISH positive cells** 
 
 An additional feature of the GUI to annotate GFP positive cells, is the option to reveal which cells were annotated as barcode RNA FISH positive (assuming these cells have been annotated with the previous GUI). By clicking on the **Reveal** button, barcode RNA FISH positive cells will be labeled with a red circle as shown below. Note that we DO NOT recommend using this feature if your aim is to assess the accuracy of identifying barcode RNA FISH positive cells. 
 
+![](https://github.com/arjunrajlaboratory/timemachineimageanalysis/blob/master/exampleImages/GFPPosGUI_2.png)
+
+### Extract cell coordinates and labels. 
+Run the next two blocks of code to extract the cell coordinates and labels then export the data to a .csv table. 
+
+The remaining blocks of code were used to crop, contrast and overlay example micrographs for the [manuscript](https://www.biorxiv.org/content/10.1101/2020.03.18.996660v2).  
 
      
